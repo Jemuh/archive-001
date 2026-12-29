@@ -42,10 +42,11 @@
     <section class="screen" id="terminal" aria-labelledby="terminal-title" hidden>
       <div class="eyebrow">PROTOCOL 02 <span>//</span> INPUT REQUIRED</div>
       <h2 id="terminal-title">DECODING TERMINAL<span class="cursor">_</span></h2>
-      <p class="terminal-lead">Submit the message you were given. The archive is listening.</p>
+      <p class="terminal-lead">Try to solve the message on your own first. Take your time. The archive will not rush you.</p>
+      <p class="translate-hint">If you cannot solve it, use TRANSLATE. The archive will reveal the decoded message only after you confirm.</p>
       <label class="field-label" for="cipher-input">ENCRYPTED MESSAGE <span>// RAW INPUT</span></label>
       <textarea id="cipher-input" spellcheck="false" placeholder="Paste the original message here..." rows="6"></textarea>
-      <div class="terminal-controls"><button class="primary" id="decode-btn">INITIATE DECODING <span>↗</span></button><button class="quiet" id="reset-btn">RESET INPUT</button></div>
+      <div class="terminal-controls"><button class="primary" id="translate-btn">TRANSLATE <span>↗</span></button><button class="quiet" id="reset-btn">RESET INPUT</button></div>
       <div class="output-wrap" aria-live="polite">
         <div class="output-head"><span>OUTPUT BUFFER</span><span id="buffer-state">AWAITING INPUT</span></div>
         <pre id="output">_</pre>
@@ -67,6 +68,9 @@
 
   <footer><span>EST. UNKNOWN</span><span>THERE IS NO INDEX.</span><span id="clock">00:00:00</span></footer>
 
+  <div class="modal" id="confirm-modal" role="dialog" aria-modal="true" aria-labelledby="confirm-title" hidden>
+    <div class="modal-card"><button class="modal-close" id="cancel-translate" aria-label="Cancel">×</button><div class="eyebrow">TRANSLATION REQUEST</div><h3 id="confirm-title">ARE YOU SURE?</h3><p>Once you continue, the archive will reveal the decoded message. You can still choose to solve it yourself.</p><div class="terminal-controls"><button class="primary" id="confirm-translate">YES, TRANSLATE <span>↗</span></button><button class="quiet" id="keep-solving">NO, LET ME TRY</button></div></div>
+  </div>
   <div class="modal" id="glyph-modal" role="dialog" aria-modal="true" aria-labelledby="glyph-title" hidden>
     <div class="modal-card"><button class="modal-close" id="close-modal" aria-label="Close">×</button><div class="eyebrow">UNINDEXED FRAGMENT</div><h3 id="glyph-title">A pattern repeats.</h3><p>Three steps forward. Then look at what remains behind.</p><code>03 : 01 : 02 : 01 : 03</code></div>
   </div>

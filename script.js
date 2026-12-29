@@ -66,7 +66,7 @@ document.querySelectorAll('[data-go]').forEach(button => {
 const input = document.getElementById('cipher-input');
 const output = document.getElementById('output');
 const bufferState = document.getElementById('buffer-state');
-document.getElementById('decode-btn').addEventListener('click', async () => {
+async function runTranslation() {
   const raw = input.value;
   if (!raw.trim()) {
     output.textContent = 'ERROR: NO INPUT DETECTED.';
@@ -98,7 +98,20 @@ document.getElementById('decode-btn').addEventListener('click', async () => {
     bufferState.textContent = 'VERIFICATION UNAVAILABLE';
     output.textContent += '\n\n[ SECURE VERIFICATION IS UNAVAILABLE IN THIS BROWSER. OPEN THE HTTPS PUBLISHED SITE AND TRY AGAIN. ]';
   }
+}
+
+const confirmModal = document.getElementById('confirm-modal');
+const openTranslateConfirmation = () => { confirmModal.hidden = false; };
+const closeTranslateConfirmation = () => { confirmModal.hidden = true; };
+document.getElementById('translate-btn').addEventListener('click', openTranslateConfirmation);
+document.getElementById('cancel-translate').addEventListener('click', closeTranslateConfirmation);
+document.getElementById('keep-solving').addEventListener('click', closeTranslateConfirmation);
+document.getElementById('confirm-translate').addEventListener('click', async () => {
+  closeTranslateConfirmation();
+  await runTranslation();
 });
+confirmModal.addEventListener('click', event => { if (event.target === confirmModal) closeTranslateConfirmation(); });
+
 document.getElementById('reset-btn').addEventListener('click', () => {
   input.value = '';
   output.textContent = '_';
@@ -111,7 +124,7 @@ const modal = document.getElementById('glyph-modal');
 document.getElementById('glyph').addEventListener('click', () => { modal.hidden = false; });
 document.getElementById('close-modal').addEventListener('click', () => { modal.hidden = true; });
 modal.addEventListener('click', event => { if (event.target === modal) modal.hidden = true; });
-document.addEventListener('keydown', event => { if (event.key === 'Escape') modal.hidden = true; });
+document.addEventListener('keydown', event => { if (event.key === 'Escape') { modal.hidden = true; confirmModal.hidden = true; } });
 
 // Optional terminal easter egg: enter commands in the message field and press Enter.
 // Commands are intercepted only when the input exactly matches a command.

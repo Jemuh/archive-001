@@ -29,3 +29,10 @@ The earlier clue mentions Fibonacci, “scholar”/blue, first-letter truth, V, 
 - Source-code comment clue
 - Terminal commands: `help`, `trace`, `sequence`, `clear`
 - Three-click footer easter egg
+
+
+## Verified decoder
+
+The decoder reverses each encoded word and shifts A-Z backward by one letter.
+It preserves case, spaces, punctuation, and emoji. The final stage unlocks only
+when the decoded text matches the expected archive message.

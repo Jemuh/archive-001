@@ -1,32 +1,52 @@
 /*
  * ARCHIVE 001 — DECODER MODULE
- * The supplied clues are not yet a complete, verified cipher specification.
- * Configure decodeMessage() only after confirming the exact key-generation,
- * direction, indexing, and letter-shift rules. Do not silently guess.
+ * Cipher: reverse each whitespace-delimited word (including internal apostrophes
+ * and hyphens, but keeping punctuation at the word edges), then shift A-Z back
+ * by one. This reverses the supplied encryption: shift forward, then reverse.
+ *
+ * The success check uses a SHA-256 digest of the expected decoded message after
+ * whitespace normalization. The expected plaintext itself is not stored here.
+ * Source code is public, so this is a puzzle gate, not strong security.
  *
  * Easter egg: source comments are part of the archive. Not every clue is on-screen.
  */
 
 const DECODER_CONFIG = {
-  enabled: false, // Change to true only after implementing and testing the cipher.
-  successPhrase: 'YOU HAVE FOUND WHAT WAS HIDDEN.'
+  enabled: true,
+  expectedPlaintextSha256: 'b4bfe40c6787a18f5172ef6b401009e72a502514452d4a001a94bf725d415443'
 };
 
-/**
- * Replace this function with the actual cipher implementation.
- * Expected return: { ok: true, text: 'decoded message' }
- * or             : { ok: false, reason: 'explanation' }
- */
+function shiftLetterBackward(char) {
+  const code = char.charCodeAt(0);
+  if (code >= 65 && code <= 90) return String.fromCharCode(((code - 65 + 25) % 26) + 65);
+  if (code >= 97 && code <= 122) return String.fromCharCode(((code - 97 + 25) % 26) + 97);
+  return char;
+}
+
+function decodeWord(word) {
+  return [...word].reverse().map(shiftLetterBackward).join('');
+}
+
+/** Reverse each encoded word, then shift its letters one place backward. */
 function decodeMessage(rawText) {
   if (!DECODER_CONFIG.enabled) {
-    return {
-      ok: false,
-      reason: 'DECODER NOT CONFIGURED. The archive has the instruction text, but the complete cipher key and transformation rules have not been verified.'
-    };
+    return { ok: false, reason: 'DECODER OFFLINE. The archive is not accepting input.' };
   }
 
-  // TODO: Implement the verified cipher here. Never return the input as a fake decode.
-  return { ok: false, reason: 'DECODER MODULE EMPTY. Add the verified cipher algorithm in script.js.' };
+  // Keep punctuation at word edges in place. Apostrophes and hyphens inside a
+  // word travel with the reversed word, matching the supplied ciphertext.
+  const text = rawText.replace(/[A-Za-z]+(?:['’-][A-Za-z]+)*/g, decodeWord);
+  return { ok: true, text };
+}
+
+async function sha256Hex(value) {
+  const bytes = new TextEncoder().encode(value);
+  const digest = await crypto.subtle.digest('SHA-256', bytes);
+  return [...new Uint8Array(digest)].map(byte => byte.toString(16).padStart(2, '0')).join('');
+}
+
+function normalizeForVerification(value) {
+  return value.replace(/\s+/g, ' ').trim();
 }
 
 const screens = [...document.querySelectorAll('.screen')];
@@ -46,21 +66,37 @@ document.querySelectorAll('[data-go]').forEach(button => {
 const input = document.getElementById('cipher-input');
 const output = document.getElementById('output');
 const bufferState = document.getElementById('buffer-state');
-document.getElementById('decode-btn').addEventListener('click', () => {
+document.getElementById('decode-btn').addEventListener('click', async () => {
   const raw = input.value;
   if (!raw.trim()) {
     output.textContent = 'ERROR: NO INPUT DETECTED.';
     bufferState.textContent = 'INPUT REQUIRED';
     return;
   }
+
   const result = decodeMessage(raw);
-  if (result.ok) {
-    output.textContent = result.text;
-    bufferState.textContent = 'PROCESS COMPLETE';
-    showScreen('final');
-  } else {
+  if (!result.ok) {
     output.textContent = result.reason;
     bufferState.textContent = 'PROCESS HALTED';
+    return;
+  }
+
+  output.textContent = result.text;
+  bufferState.textContent = 'DECRYPTION COMPLETE // VERIFYING';
+
+  try {
+    const digest = await sha256Hex(normalizeForVerification(result.text));
+    if (digest === DECODER_CONFIG.expectedPlaintextSha256) {
+      bufferState.textContent = 'MESSAGE VERIFIED // ACCESS GRANTED';
+      document.querySelector('.terminal-foot span:nth-child(2)').textContent = 'ENCRYPTION: VERIFIED';
+      showScreen('final');
+    } else {
+      bufferState.textContent = 'DECODED // MESSAGE NOT RECOGNIZED';
+      output.textContent += '\n\n[ MESSAGE DECODED, BUT IT DOES NOT MATCH THE ARCHIVE RECORD. CHECK THE INPUT. ]';
+    }
+  } catch (error) {
+    bufferState.textContent = 'VERIFICATION UNAVAILABLE';
+    output.textContent += '\n\n[ SECURE VERIFICATION IS UNAVAILABLE IN THIS BROWSER. OPEN THE HTTPS PUBLISHED SITE AND TRY AGAIN. ]';
   }
 });
 document.getElementById('reset-btn').addEventListener('click', () => {

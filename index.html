@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#080808">
+  <meta name="description" content="A quiet archive. A message waiting to be understood.">
+  <title>ARCHIVE 001 — SYSTEM ACCESS</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- ARCHIVE NOTE: The obvious path is rarely the only path. Look again. -->
+  <div class="grain" aria-hidden="true"></div>
+  <header class="topbar">
+    <a class="wordmark" href="#home" aria-label="Archive home">A<span>001</span></a>
+    <div class="status"><i></i> ARCHIVE NODE // ONLINE</div>
+    <button class="soundless" id="glyph" aria-label="Inspect archive glyph" title="">⌘</button>
+  </header>
+
+  <main>
+    <section class="screen hero active" id="home" aria-labelledby="hero-title">
+      <div class="eyebrow">SYSTEM ACCESS <span>//</span> ARCHIVE 001</div>
+      <div class="hero-rule"></div>
+      <h1 id="hero-title">Not everything is meant<br>to be understood <em>at first glance.</em></h1>
+      <p class="intro">You have arrived here through a sequence of letters. That was not an accident. Every message has a pattern, and every pattern has a meaning.</p>
+      <p class="prompt">Before proceeding, you must understand the rules.</p>
+      <button class="primary" data-go="instructions">ACCESS THE INSTRUCTIONS <span>↗</span></button>
+      <div class="coordinates">0x41&nbsp;&nbsp; 0x52&nbsp;&nbsp; 0x43&nbsp;&nbsp; 0x48&nbsp;&nbsp; 0x49&nbsp;&nbsp; 0x56&nbsp;&nbsp; 0x45</div>
+      <div class="hero-index">[ 01 — 03 ]</div>
+    </section>
+
+    <section class="screen" id="instructions" aria-labelledby="instructions-title" hidden>
+      <div class="eyebrow">PROTOCOL 01 <span>//</span> READ CAREFULLY</div>
+      <h2 id="instructions-title">The instructions<span class="cursor">_</span></h2>
+      <div class="instruction-copy" lang="fil">
+        <p>May mga salitang hindi kailangang basahin sa karaniwang paraan.</p>
+        <p>Minsan, ang sagot ay nasa likod ng bawat salita. Minsan, kailangan mong baguhin ang direksyon ng iyong pagbabasa.</p>
+        <p>Balikan ang unang mensaheng natanggap mo.</p>
+        <p>Huwag tingnan ang mga salita bilang magkakahiwalay na kahulugan. Tingnan ang mga titik, ang kanilang pagkakasunod-sunod, at ang paraan ng pagkakabuo nila.</p>
+        <p>May mga bagay na kailangang baliktarin bago maintindihan.</p>
+        <p>At tandaan: ang bawat hakbang ay may dahilan.</p>
+      </div>
+      <div class="note-line"><span>NOTE 001</span> The archive will not interpret the message for you until its cipher has been configured.</div>
+      <div class="button-row"><button class="quiet" data-go="home">← RETURN</button><button class="primary" data-go="terminal">OPEN DECODING TERMINAL <span>↗</span></button></div>
+    </section>
+
+    <section class="screen" id="terminal" aria-labelledby="terminal-title" hidden>
+      <div class="eyebrow">PROTOCOL 02 <span>//</span> INPUT REQUIRED</div>
+      <h2 id="terminal-title">DECODING TERMINAL<span class="cursor">_</span></h2>
+      <p class="terminal-lead">Submit the message you were given. The archive is listening.</p>
+      <label class="field-label" for="cipher-input">ENCRYPTED MESSAGE <span>// RAW INPUT</span></label>
+      <textarea id="cipher-input" spellcheck="false" placeholder="Paste the original message here..." rows="6"></textarea>
+      <div class="terminal-controls"><button class="primary" id="decode-btn">INITIATE DECODING <span>↗</span></button><button class="quiet" id="reset-btn">RESET INPUT</button></div>
+      <div class="output-wrap" aria-live="polite">
+        <div class="output-head"><span>OUTPUT BUFFER</span><span id="buffer-state">AWAITING INPUT</span></div>
+        <pre id="output">_</pre>
+      </div>
+      <div class="terminal-foot"><span>SESSION: LOCAL</span><span>ENCRYPTION: UNVERIFIED</span><span>NODE: 001</span></div>
+      <div class="button-row lower"><button class="quiet" data-go="instructions">← INSTRUCTIONS</button><button class="quiet" data-go="home">EXIT ARCHIVE</button></div>
+    </section>
+
+    <section class="screen final-screen" id="final" aria-labelledby="final-title" hidden>
+      <div class="eyebrow">PROTOCOL 03 <span>//</span> ACCESS GRANTED</div>
+      <div class="success-mark">∴</div>
+      <h2 id="final-title">YOU HAVE FOUND WHAT WAS HIDDEN.</h2>
+      <p>But understanding the message is not the same as understanding its meaning.</p>
+      <p>The next step is yours.</p>
+      <div class="final-code">[ END OF TRANSMISSION // 001 ]</div>
+      <button class="quiet" data-go="home">↶ RESTART ARCHIVE</button>
+    </section>
+  </main>
+
+  <footer><span>EST. UNKNOWN</span><span>THERE IS NO INDEX.</span><span id="clock">00:00:00</span></footer>
+
+  <div class="modal" id="glyph-modal" role="dialog" aria-modal="true" aria-labelledby="glyph-title" hidden>
+    <div class="modal-card"><button class="modal-close" id="close-modal" aria-label="Close">×</button><div class="eyebrow">UNINDEXED FRAGMENT</div><h3 id="glyph-title">A pattern repeats.</h3><p>Three steps forward. Then look at what remains behind.</p><code>03 : 01 : 02 : 01 : 03</code></div>
+  </div>
+  <script src="script.js"></script>
+</body>
+</html>
